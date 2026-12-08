@@ -164,7 +164,7 @@ All 11 are callable explicitly, whatever this column says.
 
 | Component | File | Effect |
 | --- | --- | --- |
-| MCP registration | `plugins/neural-seam/.mcp.json` | `neural-seam-runtime` via `neural-seam serve --project-from-cwd`. The server resolves the project from the working directory, so **one** registration serves every project. |
+| MCP registration | `plugins/neural-seam/.mcp.json` | `neural-seam-runtime` via `neural-seam serve --project-from-cwd`, with `NEURAL_SEAM_HOST=codex` so the runtime knows it runs under this CLI. The server resolves the project from the working directory, so **one** registration serves every project. |
 | Skills | `plugins/neural-seam/skills/ns-*/SKILL.md` | The 11 skills listed above. |
 | Invocation policy and dependencies | `plugins/neural-seam/skills/ns-*/agents/openai.yaml` | Which skills may be offered implicitly, and the `neural-seam` binary and MCP server each one needs. |
 
@@ -174,6 +174,12 @@ All 11 are callable explicitly, whatever this column says.
 format does offer a hooks channel. We leave it to the `neural-seam` runtime, which already installs
 lifecycle hooks into your user configuration: two sources wiring one integration means two places to
 turn it off, and one to forget. This can be revisited, and if it is, the changelog will say so.
+
+The first time the runtime starts from this bundle, it adds its session-start hook to your user
+configuration, so you do not need `neural-seam connect` for it. From then on, opening a session sets
+up this CLI's files of the project's harness when they are missing or out of date. The CLI runs that
+hook only after you trust it: **accept it once on this machine** when a session asks you to. Until
+you do, `$neural-seam:ns-start` asks the runtime for the same state.
 
 **Tool approval is not in this bundle** either, and that one *is* a limit: the CLI discards an
 approval mode written into a plugin's MCP file.

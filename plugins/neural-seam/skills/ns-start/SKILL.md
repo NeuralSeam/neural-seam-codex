@@ -15,7 +15,12 @@ themselves (`$neural-seam:ns-create`, `$neural-seam:ns-generate`, and so on).
 
 ## Act now
 
-1. Call the `check_setup` tool of the `neural-seam-runtime` MCP server.
+1. Call the `ensure_harness` tool of the `neural-seam-runtime` MCP server with `host: "codex"`, which
+   sets up this CLI's files of the project's harness when the session hook has not run (it runs only
+   once the developer trusts it). Present its `message` and next step exactly as returned. When the
+   next step is `neural-seam import`, explain that it creates the project in Neural Seam and opens a
+   branch and a pull request, and ask; **run it only after the developer says yes**. Then call the
+   `check_setup` tool of the same server.
 2. Take the next step **from the response**, not from a script in this file:
    - present the `message` the runtime returned, and any URL it carries, **exactly as returned**.
      Never build a URL and never assume a port.
