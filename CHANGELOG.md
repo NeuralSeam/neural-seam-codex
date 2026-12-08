@@ -7,6 +7,25 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). The versi
 `plugins/neural-seam/.codex-plugin/plugin.json`, and it is strict semver. Tags use the
 `neural-seam-codex-v*` prefix.
 
+## [0.6.0]
+
+### Added
+
+- **Opening a session sets up the project's harness for this CLI.** The MCP registration now starts
+  the runtime with `NEURAL_SEAM_HOST=codex`. The first time it starts from this bundle, the runtime
+  adds its session-start hook to your user configuration, without `neural-seam connect`. Once you
+  trust that hook (once per machine), opening a session in a directory bound to a Neural Seam project
+  writes this CLI's files of the project's harness when they are missing or out of date; a project
+  already set up is not written to. An older runtime ignores the variable.
+- **`$neural-seam:ns-start` sets up the directory while the hook is not trusted yet.** It asks the
+  runtime (`ensure_harness`) first, and in a directory with existing code and no project it explains
+  what `neural-seam import` does and runs it only after you say yes.
+
+### Changed
+
+- **`$neural-seam:ns-doctor` explains the one-time hook trust** for the session-start hook the runtime
+  writes on its first start.
+
 ## [0.5.1]
 
 ### Changed

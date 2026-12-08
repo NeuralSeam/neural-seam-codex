@@ -25,8 +25,9 @@ on this host: whether the runtime's tools are approved, and whether its hooks ar
    not the runtime failing. The bundle cannot approve tools on the developer's behalf. The approval
    setting for the `neural-seam-runtime` server lives in the developer's own Codex configuration, and
    `neural-seam doctor` reports whether it is set. Show what it reports and let the developer decide.
-5. **If hooks do not fire**, they are written but not yet trusted. This host runs a hook only after the
-   developer trusts it, and updating the runtime rewrites the hooks, which asks for that trust again.
+5. **If hooks do not fire**, they are written but not yet trusted. The runtime writes its session-start
+   hook the first time it starts from this bundle, and this host runs a hook only after the developer
+   trusts it, once per machine; updating the runtime rewrites the hooks, which asks for that trust again.
    Neither state is a defect: it is how this host protects the developer, and Neural Seam only ever
    reads that setting, never writes it.
    - To grant it, open a Codex session and accept the hooks when prompted.
